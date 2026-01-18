@@ -1,0 +1,51 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Playwright
+    implementation 'com.microsoft.playwright:playwright:1.40.0'
+
+    // Cucumber
+    implementation 'io.cucumber:cucumber-java:7.15.0'
+    implementation 'io.cucumber:cucumber-testng:7.15.0'
+
+    // TestNG
+    testImplementation 'org.testng:testng:7.9.0'
+
+    // ExtentReports
+    implementation 'com.aventstack:extentreports:5.1.1'
+    implementation 'tech.grasshopper:extentreports-cucumber7-adapter:1.14.0'
+
+    // Log4j2
+    implementation 'org.apache.logging.log4j:log4j-api:2.22.0'
+    implementation 'org.apache.logging.log4j:log4j-core:2.22.0'
+    implementation 'org.apache.logging.log4j:log4j-slf4j2-impl:2.22.0'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+}
+
+test {
+    useTestNG()
+    
+    systemProperty "platform", System.getProperty("platform", "android")
+    
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
